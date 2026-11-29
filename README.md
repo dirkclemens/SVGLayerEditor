@@ -32,7 +32,7 @@ Fully vibe coded / agentic coded using GPT-5.2-Codex.
 
 ## Requirements
 - macOS 26.0 or later
-- Apple Silicon only
+- Apple Silicon or Intel (universal build)
 
 ## Installation
 
@@ -42,7 +42,7 @@ Open the Xcode project in `SVGLayerEditor.xcodeproj`.
 
 ### Prebuilt DMG
 
-A ready-to-run build is available as `SVGLayerEditor.dmg` (ad-hoc signed, Apple Silicon only). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
+A ready-to-run build is available as `SVGLayerEditor.dmg` (ad-hoc signed, universal: Apple Silicon and Intel). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/SVGLayerEditor.app
