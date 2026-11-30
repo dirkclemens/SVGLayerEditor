@@ -3,6 +3,7 @@
 //  SVGLayerEditor
 //
 
+import AboutKit
 import AppKit
 import SwiftUI
 import Combine
@@ -171,6 +172,8 @@ struct SVGLayerEditorApp: App {
 
             // Undo/Redo use the standard Edit menu items: they act on the focused XML editor's
             // typing, or on the document through the window's UndoManager.
+
+            AboutCommands(configuration: .app)
         }
     }
 }

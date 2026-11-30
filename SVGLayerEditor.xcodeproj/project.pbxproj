@@ -41,6 +41,9 @@
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
+			files = (
+				A95271234C1677DB10C392BD /* AboutKit in Frameworks */,
+			);
 		};
 		5A1E00052F70000000000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -94,6 +97,9 @@
 			productName = SVGLayerEditor;
 			productReference = 430C290B2F5C3E6900BA8341 /* SVGLayerEditor.app */;
 			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+				BECD8F839453CCE5FB4DF22E /* AboutKit */,
+			);
 		};
 		5A1E00012F70000000000001 /* SVGLayerEditorTests */ = {
 			isa = PBXNativeTarget;
@@ -153,6 +159,9 @@
 			targets = (
 				430C290A2F5C3E6900BA8341 /* SVGLayerEditor */,
 				5A1E00012F70000000000001 /* SVGLayerEditorTests */,
+			);
+			packageReferences = (
+				5E6FE3054BC8F04A004C6021 /* XCRemoteSwiftPackageReference "AboutKit" */,
 			);
 		};
 /* End PBXProject section */
@@ -467,6 +476,29 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BECD8F839453CCE5FB4DF22E /* AboutKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5E6FE3054BC8F04A004C6021 /* XCRemoteSwiftPackageReference "AboutKit" */;
+			productName = AboutKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5E6FE3054BC8F04A004C6021 /* XCRemoteSwiftPackageReference "AboutKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dirkclemens/AboutKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin PBXBuildFile section */
+		A95271234C1677DB10C392BD /* AboutKit in Frameworks */ = {isa = PBXBuildFile; productRef = BECD8F839453CCE5FB4DF22E /* AboutKit */; };
+/* End PBXBuildFile section */
 	};
 	rootObject = 430C29032F5C3E6900BA8341 /* Project object */;
 }
