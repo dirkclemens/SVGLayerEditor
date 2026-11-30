@@ -3,3 +3,6 @@ images/
 *.dmg
 *.sh
 landing.html
+
+# local build counter (see the "Build counter" script phase)
+.buildcounter
