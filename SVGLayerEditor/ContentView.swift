@@ -213,7 +213,7 @@ struct ContentView: View {
         .alert(viewModel.alertTitle, isPresented: $viewModel.isShowingError) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(viewModel.errorMessage ?? "Unknown error")
+            Text(viewModel.errorMessage ?? String(localized: "Unknown error"))
         }
         .onAppear {
             viewModel.undoManager = undoManager

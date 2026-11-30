@@ -108,7 +108,11 @@ final class ParserSerializerTests: XCTestCase {
 
     func testParseErrorReportsLine() {
         XCTAssertThrowsError(try SVGParser.parseDocument(from: "<svg>\n<g>\n</svg>")) { error in
-            XCTAssertTrue(error.localizedDescription.contains("Line"), error.localizedDescription)
+            guard case SVGParseError.parseFailed(_, let line, _) = error else {
+                return XCTFail("Unexpected error: \(error)")
+            }
+            XCTAssertEqual(line, 3)
+            XCTAssertTrue(error.localizedDescription.hasPrefix("E_PARSE: "), error.localizedDescription)
         }
     }
 

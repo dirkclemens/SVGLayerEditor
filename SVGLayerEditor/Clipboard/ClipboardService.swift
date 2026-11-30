@@ -10,9 +10,9 @@ enum ClipboardInsertMode: String, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .svgContents:
-            return "Insert SVG contents"
+            return String(localized: "Insert SVG contents")
         case .svgAsLayer:
-            return "Insert SVG as layer"
+            return String(localized: "Insert SVG as layer")
         }
     }
 }
@@ -24,9 +24,9 @@ enum ClipboardError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .emptyClipboard:
-            return "Clipboard is empty."
+            return String(localized: "Clipboard is empty.")
         case .invalidContent:
-            return "Clipboard does not contain valid SVG content."
+            return String(localized: "Clipboard does not contain valid SVG content.")
         }
     }
 }

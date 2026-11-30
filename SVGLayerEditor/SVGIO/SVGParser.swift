@@ -11,13 +11,13 @@ enum SVGParseError: Error, LocalizedError {
         case .invalidData:
             return "E_DATA: Could not read SVG data. Hint: Ensure UTF-8 text."
         case .missingRoot:
-            return "E_ROOT: No <svg> root element found. Hint: Wrap content in <svg>...</svg>."
+            return "E_ROOT: " + String(localized: "No <svg> root element found. Hint: Wrap content in <svg>...</svg>.")
         case .invalidFragment:
-            return "E_FRAGMENT: Expected a single root element for the selected layer. Hint: Provide exactly one element."
+            return "E_FRAGMENT: " + String(localized: "Expected a single root element for the selected layer. Hint: Provide exactly one element.")
         case .parseFailed(let message, let line, let column):
-            let hint = "Hint: Check tag nesting and quote characters."
+            let hint = String(localized: "Hint: Check tag nesting and quote characters.")
             if line > 0 && column > 0 {
-                return "E_PARSE: Line \(line), Column \(column): \(message). \(hint)"
+                return "E_PARSE: " + String(localized: "Line \(line), Column \(column): \(message).") + " \(hint)"
             }
             return "E_PARSE: \(message). \(hint)"
         }
@@ -127,7 +127,7 @@ final class SVGParser: NSObject, XMLParserDelegate {
         if !parser.parse() {
             let line = parser.lineNumber
             let column = parser.columnNumber
-            let message = parser.parserError?.localizedDescription ?? "Unknown parse error."
+            let message = parser.parserError?.localizedDescription ?? String(localized: "Unknown parse error.")
             throw SVGParseError.parseFailed(message: message, line: line, column: column)
         }
         if let error = parseError {

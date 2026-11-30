@@ -36,7 +36,7 @@ struct IconComposerExport {
         var errorDescription: String? {
             switch self {
             case .noVisibleLayers:
-                return "The document has no visible layers to export."
+                return String(localized: "The document has no visible layers to export.")
             }
         }
     }

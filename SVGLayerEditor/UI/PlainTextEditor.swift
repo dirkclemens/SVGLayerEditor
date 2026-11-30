@@ -11,10 +11,10 @@ enum PlainTextEditorFontDesign: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .monospaced: return "Monospaced"
-        case .system: return "System"
-        case .rounded: return "Rounded"
-        case .serif: return "Serif"
+        case .monospaced: return String(localized: "Monospaced")
+        case .system: return String(localized: "System")
+        case .rounded: return String(localized: "Rounded")
+        case .serif: return String(localized: "Serif")
         }
     }
 

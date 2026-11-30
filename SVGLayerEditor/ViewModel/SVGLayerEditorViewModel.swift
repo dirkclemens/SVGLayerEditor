@@ -21,7 +21,7 @@ final class SVGLayerEditorViewModel: ObservableObject {
         }
     }
     @Published var clipboardMode: ClipboardInsertMode = .svgContents
-    @Published var alertTitle = "Error"
+    @Published var alertTitle = String(localized: "Error")
     @Published var errorMessage: String?
     @Published var isShowingError = false
     @Published private(set) var recentFiles: [URL] = []
@@ -329,13 +329,13 @@ final class SVGLayerEditorViewModel: ObservableObject {
     func confirmDiscardChangesIfNeeded() -> Bool {
         guard isDirty, !changesDiscardedForClose else { return true }
         let alert = NSAlert()
-        alert.messageText = "Do you want to save the changes made to \u{201C}\(documentDisplayName)\u{201D}?"
-        alert.informativeText = "Your changes will be lost if you don't save them."
-        alert.addButton(withTitle: "Save")
-        let dontSave = alert.addButton(withTitle: "Don't Save")
+        alert.messageText = String(localized: "Do you want to save the changes made to \u{201C}\(documentDisplayName)\u{201D}?")
+        alert.informativeText = String(localized: "Your changes will be lost if you don't save them.")
+        alert.addButton(withTitle: String(localized: "Save"))
+        let dontSave = alert.addButton(withTitle: String(localized: "Don't Save"))
         dontSave.keyEquivalent = "d"
         dontSave.keyEquivalentModifierMask = [.command]
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: String(localized: "Cancel"))
         switch alert.runModal() {
         case .alertFirstButtonReturn:
             saveDocument()
@@ -355,7 +355,7 @@ final class SVGLayerEditorViewModel: ObservableObject {
     }
 
     private var documentDisplayName: String {
-        document?.sourceURL?.lastPathComponent ?? "Untitled"
+        document?.sourceURL?.lastPathComponent ?? String(localized: "Untitled")
     }
 
     func newDocument(size: CGFloat = defaultDocumentSize) {
@@ -488,14 +488,13 @@ final class SVGLayerEditorViewModel: ObservableObject {
             let panel = NSSavePanel()
             panel.allowedContentTypes = [UTType(filenameExtension: "icon", conformingTo: .package) ?? .package]
             panel.nameFieldStringValue = (doc.sourceURL?.deletingPathExtension().lastPathComponent ?? "AppIcon") + ".icon"
-            panel.message = "Top-level groups become Icon Composer groups; their children become layers."
+            panel.message = String(localized: "Top-level groups become Icon Composer groups; their children become layers.")
             guard panel.runModal() == .OK, let url = panel.url else { return }
             try export.write(to: url)
             if export.groups.count > IconComposerExport.recommendedMaxGroups {
                 presentMessage(
-                    title: "Exported \(export.groups.count) Groups",
-                    message: "Icon Composer works best with up to \(IconComposerExport.recommendedMaxGroups) groups. "
-                        + "Combine top-level elements into <g> groups to reduce the number of groups."
+                    title: String(localized: "Exported \(export.groups.count) Groups"),
+                    message: String(localized: "Icon Composer works best with up to \(IconComposerExport.recommendedMaxGroups) groups. Combine top-level elements into <g> groups to reduce the number of groups.")
                 )
             }
         } catch {
@@ -662,7 +661,7 @@ final class SVGLayerEditorViewModel: ObservableObject {
     }
 
     private func presentError(_ error: Error) {
-        presentMessage(title: "Error", message: error.localizedDescription)
+        presentMessage(title: String(localized: "Error"), message: error.localizedDescription)
     }
 
     private func presentMessage(title: String, message: String) {
@@ -1305,13 +1304,13 @@ private enum SVGValidationError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidRoot:
-            return "Root element must be <svg>."
+            return String(localized: "Root element must be <svg>.")
         case .missingCanvas:
-            return "The <svg> root needs a viewBox or width and height."
+            return String(localized: "The <svg> root needs a viewBox or width and height.")
         case .invalidDimension(let name, let value):
-            return "Invalid SVG \(name): \(value)."
+            return String(localized: "Invalid SVG \(name): \(value).")
         case .invalidViewBox(let value):
-            return "Invalid viewBox: \(value). Expected four numbers: min-x min-y width height."
+            return String(localized: "Invalid viewBox: \(value). Expected four numbers: min-x min-y width height.")
         }
     }
 }
