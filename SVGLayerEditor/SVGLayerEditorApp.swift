@@ -6,6 +6,7 @@
 import AboutKit
 import AppKit
 import SwiftUI
+import UpdateKit
 import Combine
 import Foundation
 
@@ -54,7 +55,7 @@ struct SVGLayerEditorApp: App {
     init() {
         // No network calls while the app hosts unit tests.
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
-            UpdateChecker.checkForUpdate()
+            Updater.shared.start(.app)
         }
     }
 
@@ -174,6 +175,7 @@ struct SVGLayerEditorApp: App {
             // typing, or on the document through the window's UndoManager.
 
             AboutCommands(configuration: .app)
+            UpdateCommands()
         }
     }
 }

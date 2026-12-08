@@ -29,6 +29,7 @@ Fully vibe coded / agentic coded using GPT-5.2-Codex.
 - File drop to open SVGs; the app also appears in Finder's "Open With" menu for SVG files.
 - Single-window editor: closing the window quits the app (after asking about unsaved changes).
 - Unsaved changes indicator; Save / Don't Save / Cancel prompt on close, quit, New, Open and file drop.
+- Tells you when a new version is available, with a link to the download
 
 ## Requirements
 - macOS 26.0 or later
