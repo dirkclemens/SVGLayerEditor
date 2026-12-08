@@ -32,7 +32,7 @@ Fully vibe coded / agentic coded using GPT-5.2-Codex.
 - Tells you when a new version is available, with a link to the download
 
 ## Requirements
-- macOS 26.0 or later
+- macOS 14 Sonoma or later
 - Apple Silicon or Intel (universal build)
 
 ## Installation

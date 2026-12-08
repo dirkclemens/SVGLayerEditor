@@ -356,7 +356,7 @@ struct ContentView: View {
                         configuration: settings.plainTextEditorConfiguration
                     )
                     .frame(height: 60)
-                    .windowResizeAnchor(.bottomTrailing)
+                    .anchorWindowResizeAtBottomTrailing()
 
                     if let error = viewModel.selectedNodeXMLError {
                         Text(error)
@@ -594,5 +594,17 @@ private extension ContentView {
                 }
             }
         )
+    }
+}
+
+private extension View {
+    /// `windowResizeAnchor` exists from macOS 26 on; older systems keep their default.
+    @ViewBuilder
+    func anchorWindowResizeAtBottomTrailing() -> some View {
+        if #available(macOS 26.0, *) {
+            windowResizeAnchor(.bottomTrailing)
+        } else {
+            self
+        }
     }
 }
