@@ -1,27 +1,59 @@
 {
   "fill" : {
-    "solid" : "display-p3:1.00000,1.00000,1.00000,1.00000"
+    "linear-gradient" : [
+      "srgb:1.00000,1.00000,1.00000,1.00000",
+      "srgb:0.87451,0.89804,0.93333,1.00000"
+    ],
+    "orientation" : {
+      "start" : {
+        "x" : 0.3,
+        "y" : 0
+      },
+      "stop" : {
+        "x" : 0.7,
+        "y" : 1
+      }
+    }
   },
   "groups" : [
     {
-      "blur-material" : null,
-      "hidden" : false,
       "layers" : [
         {
-          "glass" : false,
+          "glass" : true,
           "hidden" : false,
-          "image-name" : "appicon.svg",
-          "name" : "appicon"
+          "image-name" : "accent.svg",
+          "name" : "accent"
         }
       ],
+      "name" : "Accent",
       "shadow" : {
-        "kind" : "neutral",
+        "kind" : "layer-color",
         "opacity" : 0.5
       },
       "specular" : true,
       "translucency" : {
-        "enabled" : true,
+        "enabled" : false,
         "value" : 0.5
+      }
+    },
+    {
+      "layers" : [
+        {
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "glyph.svg",
+          "name" : "glyph"
+        }
+      ],
+      "name" : "Glyph",
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.3
+      },
+      "specular" : true,
+      "translucency" : {
+        "enabled" : false,
+        "value" : 0.3
       }
     }
   ],
