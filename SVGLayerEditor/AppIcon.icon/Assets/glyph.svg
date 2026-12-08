@@ -3,7 +3,7 @@
  <rect width="1024" height="1024" opacity="0"/>
  <!-- drawn on a 100-unit grid, icon square 10..90 -->
  <g transform="matrix(12.8 0 0 12.8 -128 -128)">
-  <rect x="29" y="44" width="48" height="32" rx="6" fill="#fbfcfe" stroke="#2b3648" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="36" cy="38" r="13.5" fill="#fbfcfe" stroke="#2b3648" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="29" y="44" width="48" height="32" rx="6" fill="#fbfcfe" stroke="#2563eb" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="36" cy="38" r="13.5" fill="#fbfcfe" stroke="#eab308" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
  </g>
 </svg>

@@ -3,6 +3,6 @@
  <rect width="1024" height="1024" opacity="0"/>
  <!-- drawn on a 100-unit grid, icon square 10..90 -->
  <g transform="matrix(12.8 0 0 12.8 -128 -128)">
-  <path d="M65 26L78 52H52Z" fill="#ff9f0a" stroke="#ff9f0a" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M65 26L78 52H52Z" fill="#ef3b4d" stroke="#ef3b4d" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
  </g>
 </svg>
